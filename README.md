@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NITWAAH — NIT Warangal Alumni Association · Hyderabad Chapter
+
+Official web platform for the **National Institute of Technology Warangal (RECW / NITW) Alumni Association · Hyderabad Chapter** (`www.nitwaah.in`).
+
+## Stack
+
+- **Framework:** Next.js 16.5 (App Router, Turbopack, Cache Components, Partial Prefetching)
+- **Language:** TypeScript (`strict: true`) & React 19
+- **Styling:** Tailwind CSS v4 with custom daylight sky tokens and liquid-glass elevation
+- **3D & Motion:** Three.js, React Three Fiber, GSAP + ScrollTrigger, Lenis
+- **Mail Delivery:** Nodemailer (SMTP) with Resend HTTP API fallback and `mailto:` graceful fallback
+
+---
+
+## Architecture & Directory Structure
+
+```text
+nitwaah/
+├── .github/                  # GitHub Actions CI, Dependabot, PR & Issue templates
+├── docs/                     # Deployment runbook & architecture references
+├── public/images/            # Static campus & editorial plates
+├── src/
+│   ├── app/                  # App Router pages, layouts, metadata, robots/sitemap, API routes
+│   │   ├── api/
+│   │   │   ├── health/       # Production health check endpoint (GET /api/health)
+│   │   │   └── membership/   # Registration submission endpoint (POST /api/membership)
+│   │   ├── about/
+│   │   ├── directory/
+│   │   ├── events/
+│   │   ├── gallery/
+│   │   ├── initiatives/
+│   │   ├── membership/
+│   │   ├── error.tsx         # Route-segment error boundary
+│   │   ├── global-error.tsx  # Root fallback error boundary
+│   │   ├── layout.tsx        # Root layout, Google fonts, canonical SEO metadata
+│   │   ├── manifest.ts       # Web app manifest
+│   │   ├── not-found.tsx     # Branded 404 page
+│   │   ├── robots.ts         # Robots directives
+│   │   └── sitemap.ts        # Cached XML sitemap
+│   ├── components/
+│   │   ├── book/             # Interactive 3D A–Z hardcover alumni directory modal
+│   │   ├── brand/            # NITWAAH architectural crest SVG
+│   │   ├── directory/        # Searchable directory grid/table & profile drawer
+│   │   ├── events/           # Chapter calendar & RSVP dialog
+│   │   ├── gallery/          # Photo grid & keyboard-navigable lightbox
+│   │   ├── home/             # Landing page sections (Hero, Services, Sphere, Gallery, Council, Connect)
+│   │   ├── initiatives/      # Chapter programs & coordinator inquiry modal
+│   │   ├── layout/           # Fixed Navbar, Footer, shared PageHero
+│   │   ├── membership/       # Membership registration form & URL prefill
+│   │   ├── motion/           # Lenis + GSAP MotionProvider & SplitRevealText
+│   │   └── webgl/            # Three.js sky clouds, 3D diary volume, and 3D NITW Main Building
+│   ├── data/                 # Typed domain content (alumni, committee, events, gallery, initiatives, siteConfig)
+│   ├── hooks/                # Shared React hooks (crystal flashlight effect, Escape listener)
+│   ├── lib/
+│   │   ├── constants/        # Single source of truth for branches, zones, eras, degrees
+│   │   ├── directory/        # Pure A–Z sorting, filtering, search indexing, and book pagination
+│   │   ├── mailer/           # SMTP & Resend email formatting and transport
+│   │   ├── validation/       # Strict payload validation & header-injection sanitization
+│   │   ├── env.ts            # Canonical URL and server mail env configuration
+│   │   └── utils.ts          # Tailwind `cn()` utility
+│   └── types/                # Domain TypeScript interfaces
+├── tests/                    # Native Node TypeScript unit test suite
+├── .env.example              # Environment variable template
+├── DATA_INSERTION_GUIDE.md   # Guide for updating chapter rosters, events, and photos
+└── vercel.json               # Vercel framework & API header configuration
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js `>= 20.9.0` (LTS 24 recommended; see `.nvmrc`)
+- npm `>= 10`
+
+### Local Development
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> Note: Membership submissions work locally without mail credentials by returning an `unconfigured` response with a prefilled `mailto:` fallback. Configure either `SMTP_*` or `RESEND_API_KEY` in `.env.local` to enable live automated inbox delivery.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Quality Gates
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run typecheck   # TypeScript strict check (tsc --noEmit)
+npm run lint        # ESLint (Core Web Vitals + TypeScript rules)
+npm test            # Unit tests for directory search, pagination, validation, and env
+npm run build       # Next.js production build
+npm run verify      # Runs typecheck, lint, test, and build sequentially
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment (GitHub + Vercel)
 
-## Deploy on Vercel
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the complete checklist covering Git branch conventions, GitHub Actions CI, Vercel project import, environment variables, and DNS setup for `www.nitwaah.in`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To update chapter content, alumni records, or photographs, follow [DATA_INSERTION_GUIDE.md](DATA_INSERTION_GUIDE.md).
