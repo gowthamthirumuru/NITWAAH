@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose an improvement or new chapter capability.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Motivation / Problem
+      description: Describe the alumni or chapter need this addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Outline how it should work.
+    validations:
+      required: true

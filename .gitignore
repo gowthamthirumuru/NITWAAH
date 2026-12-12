@@ -1,0 +1,39 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Testing & coverage
+/coverage
+
+# Next.js build outputs
+/.next/
+/out/
+/build
+
+# Local OS & editor files
+.DS_Store
+Thumbs.db
+*.pem
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Environment secrets (keep template committed)
+.env*
+!.env.example
+
+# Vercel local state
+.vercel
+
+# TypeScript generated artifacts
+*.tsbuildinfo
+next-env.d.ts
